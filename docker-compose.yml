@@ -1,0 +1,12 @@
+services:
+  oauth-proxy:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - GITHUB_CLIENT_ID=${GITHUB_CLIENT_ID}
+      - GITHUB_CLIENT_SECRET=${GITHUB_CLIENT_SECRET}
+      - OAUTH_REDIRECT_URI=${OAUTH_REDIRECT_URI:-http://localhost:3001/callback}
+      - CMS_ORIGIN=${CMS_ORIGIN:-http://localhost:4321}
+      - PORT=3001
+    restart: unless-stopped
